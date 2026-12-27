@@ -1,0 +1,10 @@
+.venv/
+_pycache_/
+*.pyc
+.pytest_cache/
+*.joblib
+*.pkl
+module1_ingestion_ml/fixtures/pcap/*.pcapng
+!module1_ingestion_ml/fixtures/pcap/benign.pcap
+!module1_ingestion_ml/fixtures/pcap/syn_flood.pcap
+!module1_ingestion_ml/fixtures/pcap/port_scan.pcap
