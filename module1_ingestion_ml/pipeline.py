@@ -1,3 +1,4 @@
+from .sniffer import replay_pcap
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -25,3 +26,16 @@ def process_packets(
         publisher.publish(frame)
 
     return len(features)
+
+def process_pcap(
+    pcap_path: str | Path,
+    output_path: str | Path,
+    window_seconds: float = 2.0,
+) -> int:
+    """Replay a PCAP file and publish telemetry frames."""
+
+    return process_packets(
+        replay_pcap(pcap_path),
+        output_path,
+        window_seconds=window_seconds,
+    )

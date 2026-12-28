@@ -1,8 +1,35 @@
 import json
+from pathlib import Path
+
+from module1_ingestion_ml.pipeline import process_pcap
 
 from module1_ingestion_ml.pipeline import process_packets
 from module1_ingestion_ml.schemas import TelemetryFrame
 
+def test_pcap_end_to_end(tmp_path):
+    pcap = (
+        Path(__file__).parent.parent
+        / "fixtures"
+        / "pcap"
+        / "benign.pcap"
+    )
+
+    output = tmp_path / "telemetry.jsonl"
+
+    count = process_pcap(pcap, output)
+
+    assert count > 0
+    assert output.exists()
+
+    records = output.read_text().splitlines()
+
+    assert len(records) == count
+
+    for record in records:
+        frame = TelemetryFrame.model_validate_json(
+            record
+        )
+        assert frame.pkt_count > 0
 
 def test_end_to_end_pipeline(tmp_path):
     packets = [
