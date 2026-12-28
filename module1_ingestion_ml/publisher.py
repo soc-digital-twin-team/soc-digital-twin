@@ -23,5 +23,5 @@ class TelemetryPublisher:
         with self.output_path.open(
             "a", encoding="utf-8"
         ) as output:
-            output.write(frame.model_dump_json())
-            output.write("\n")
+            output.write(frame.model_dump_json() + "\n")
+            

@@ -1,0 +1,1 @@
+{"timestamp":1798315941.2,"src_ip":"10.0.0.77","dst_ip":"192.168.0.109","src_port":44444,"dst_port":120,"protocol":"TCP","flags":"S","pkt_count":120,"byte_count":6480,"syn_ratio":1.0,"unique_dst_ports":120,"anomaly_score":0.9,"severity":"critical"}

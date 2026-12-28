@@ -41,6 +41,7 @@ def test_high_syn_ratio():
 def test_many_destination_ports():
     result = score_features(make_features(
         unique_dst_ports=30,
+        syn_ratio=0.9,
     ))
 
     assert result.anomaly_score == 0.9
@@ -75,3 +76,12 @@ def test_missing_required_feature():
 
     with pytest.raises(KeyError):
         score_features(features)
+
+def test_many_destination_ports_without_high_syn_ratio():
+    result = score_features(make_features(
+        unique_dst_ports=30,
+        syn_ratio=0.2,
+    ))
+
+    assert result.anomaly_score == 0.0
+    assert result.severity == "normal"

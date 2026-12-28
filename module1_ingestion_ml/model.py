@@ -16,7 +16,12 @@ def score_features(features: dict) -> TelemetryFrame:
     if packet_count >= 100 and syn_ratio >= 0.8:
         score = max(score, 0.85)
 
-    if unique_ports >= 20:
+    if (
+        features["protocol"] == "TCP"
+        and unique_ports >= 20
+        and syn_ratio >= 0.8
+        and "A" not in features["flags"].split(",")
+    ):
         score = max(score, 0.9)
 
     if score > 0.8:
