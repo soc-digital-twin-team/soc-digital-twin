@@ -1,10 +1,53 @@
 import json
+import pytest
+from module1_ingestion_ml.sniffer import replay_pcap
 from pathlib import Path
 
 from module1_ingestion_ml.pipeline import process_pcap
 
 from module1_ingestion_ml.pipeline import process_packets
 from module1_ingestion_ml.schemas import TelemetryFrame
+
+@pytest.mark.parametrize(
+    "fixture_name",
+    [
+        "benign.pcap",
+        "syn_flood.pcap",
+        "port_scan.pcap",
+    ],
+)
+def test_pcap_pipeline_preserves_packet_counts(
+    tmp_path,
+    fixture_name,
+):
+    pcap = (
+        Path(__file__).parent.parent
+        / "fixtures"
+        / "pcap"
+        / fixture_name
+    )
+
+    expected_packets = len(list(replay_pcap(pcap)))
+    output = tmp_path / "telemetry.jsonl"
+
+    count = process_pcap(pcap, output)
+
+    frames = [
+        TelemetryFrame.model_validate_json(line)
+        for line in output.read_text().splitlines()
+    ]
+
+    assert len(frames) == count
+    assert sum(frame.pkt_count for frame in frames) == expected_packets
+
+
+def test_empty_pipeline(tmp_path):
+    output = tmp_path / "telemetry.jsonl"
+
+    count = process_packets([], output)
+
+    assert count == 0
+    assert not output.exists()
 
 def test_pcap_end_to_end(tmp_path):
     pcap = (
