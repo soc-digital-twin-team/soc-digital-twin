@@ -16,3 +16,7 @@ datasets/
 output/benchmark*.jsonl
 output/benchmark*.json
 output/benchmark*.csv
+
+# Generated CIC-IDS sample and optimized outputs
+output/cicids_monday_sample.jsonl
+output/optimized_*.jsonl
