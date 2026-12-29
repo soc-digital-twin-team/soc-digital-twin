@@ -1,5 +1,5 @@
 .venv/
-_pycache_/
+__pycache__/
 *.pyc
 .pytest_cache/
 *.joblib
@@ -8,3 +8,11 @@ module1_ingestion_ml/fixtures/pcap/*.pcapng
 !module1_ingestion_ml/fixtures/pcap/benign.pcap
 !module1_ingestion_ml/fixtures/pcap/syn_flood.pcap
 !module1_ingestion_ml/fixtures/pcap/port_scan.pcap
+
+# Downloaded research datasets
+datasets/
+
+# Generated benchmark results
+output/benchmark*.jsonl
+output/benchmark*.json
+output/benchmark*.csv

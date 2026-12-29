@@ -1,10 +1,10 @@
-from .sniffer import replay_pcap
 from collections.abc import Iterable
 from pathlib import Path
 
-from .features import extract_window_features
+from .features import stream_window_features
 from .model import score_features
 from .publisher import TelemetryPublisher
+from .sniffer import replay_pcap
 
 
 def process_packets(
@@ -16,16 +16,20 @@ def process_packets(
 
     publisher = TelemetryPublisher(output_path)
 
-    features = extract_window_features(
+    features = stream_window_features(
         packets,
         window_seconds=window_seconds,
     )
 
+    frame_count = 0
+
     for feature_window in features:
         frame = score_features(feature_window)
         publisher.publish(frame)
+        frame_count += 1
 
-    return len(features)
+    return frame_count
+
 
 def process_pcap(
     pcap_path: str | Path,
